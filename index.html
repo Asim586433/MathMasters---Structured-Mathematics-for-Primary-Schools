@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MathMasters | Structured Mathematics for Primary Schools</title>
+  <!-- Google Fonts + Modern Font Stack -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fbfefc;
+      color: #11181c;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eef2f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c6e49;
+      border-radius: 10px;
+    }
+
+    /* glassmorphism & modern trends */
+    .glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(44, 110, 73, 0.15);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(44, 110, 73, 0.2);
+      border-radius: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* buttons */
+    .btn-primary {
+      background: #1f543b;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px -8px rgba(31, 84, 59, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary:hover {
+      background: #0f3e2b;
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px -12px #1f543b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #1f543b;
+      color: #1f543b;
+      padding: 0.8rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #1f543b10;
+      border-color: #0f3e2b;
+      color: #0f3e2b;
+    }
+
+    /* bento grid style */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.8rem;
+    }
+
+    .bento-item {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s;
+      border: 1px solid #e6f0ea;
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1F543B, #2B8C5E);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      background: #eef6f2;
+      color: #1f543b;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    /* pricing cards */
+    .pricing-card {
+      border-radius: 2rem;
+      padding: 2rem;
+      background: white;
+      transition: all 0.25s;
+      border: 1px solid #e2efe8;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid #1f543b;
+      background: #ffffff;
+      transform: scale(1.02);
+      box-shadow: 0 25px 35px -15px rgba(31,84,59,0.2);
+    }
+
+    /* footer */
+    footer {
+      background: #0e2a1e;
+      color: #cfeadb;
+      padding: 3rem 0;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      h1 {
+        font-size: 2.4rem;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .bento-grid {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Nav with glassmorphism -->
+<nav class="glass" style="position: sticky; top: 0; z-index: 100; padding: 1rem 0;">
+  <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <div style="font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px;">
+      <span style="color: #1f543b;">📐 Math</span><span style="color: #2b8c5e;">Masters</span>
+    </div>
+    <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+      <a href="#" style="text-decoration: none; color: #1e2a24; font-weight: 500;">Home</a>
+      <a href="#program" style="text-decoration: none; color: #1e2a24; font-weight: 500;">Program</a>
+      <a href="#pricing" style="text-decoration: none; color: #1e2a24; font-weight: 500;">Pricing</a>
+      <a href="#about" style="text-decoration: none; color: #1e2a24; font-weight: 500;">About</a>
+      <a href="#contact" style="text-decoration: none; color: #1e2a24; font-weight: 500;">Contact</a>
+      <a href="#demo" class="btn-primary" style="padding: 0.5rem 1.4rem; font-size: 0.9rem;"><i class="fas fa-calendar-alt"></i> Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section style="padding-top: 3rem;">
+    <div class="container">
+      <div class="bento-grid">
+        <div class="bento-item" style="grid-column: span 7; background: linear-gradient(145deg, #ffffff, #f9fffbf5);">
+          <span class="badge"><i class="fas fa-chalkboard-user"></i> Evidence-based · Structured Math</span>
+          <h1 style="margin-top: 1rem;">Proven results for<br>primary schools.</h1>
+          <p style="font-size: 1.2rem; color: #2b3b32; margin: 1.5rem 0; max-width: 90%;">Explicit, sequential, and ready-to-teach. Join 500+ schools boosting math proficiency with MathMasters.</p>
+          <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+            <a href="#demo" class="btn-primary"><i class="fas fa-chalkboard"></i> Book a free demo</a>
+            <a href="#pricing" class="btn-outline"><i class="fas fa-tag"></i> See pricing guide</a>
+          </div>
+          <div style="margin-top: 2rem; display: flex; gap: 1rem; align-items: center; opacity: 0.7;">
+            <i class="fas fa-check-circle" style="color:#1f543b"></i><span>No-risk pilot guarantee</span>
+            <i class="fas fa-check-circle" style="color:#1f543b; margin-left: 1rem;"></i><span>PD & implementation included</span>
+          </div>
+        </div>
+        <div class="bento-item" style="grid-column: span 5; background: linear-gradient(125deg, #eafaf2, #ffffff); display: flex; align-items: center; justify-content: center;">
+          <div style="text-align: center;">
+            <i class="fas fa-chart-line" style="font-size: 5rem; color:#1f543b;"></i>
+            <p style="font-weight: 700; margin-top: 1rem;">+23% average proficiency gain</p>
+            <p style="font-size: 0.9rem;">over 12 months · independent study</p>
+          </div>
+        </div>
+      </div>
+      <!-- Trust logos row -->
+      <div style="margin-top: 3rem; text-align: center; opacity: 0.7;">
+        <p style="font-size: 0.8rem; letter-spacing: 1px;">TRUSTED BY LEADING SCHOOLS NATIONWIDE</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem; margin-top: 1rem;">
+          <span style="font-weight: 600;">🏫 St. Mary's PS</span>
+          <span style="font-weight: 600;">📚 Northfield Academy</span>
+          <span style="font-weight: 600;">🌟 Bright Minds School</span>
+          <span style="font-weight: 600;">📐 Westgrove Primary</span>
+          <span style="font-weight: 600;">🧮 Elevate College Prep</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Overview (Bento grid modern) -->
+  <section id="program">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span class="badge"><i class="fas fa-cube"></i> Structured pedagogy</span>
+        <h2>Mastery-based math, <br>built for every classroom</h2>
+      </div>
+      <div class="bento-grid">
+        <div class="glass-card" style="grid-column: span 4; padding: 1.8rem;">
+          <i class="fas fa-layer-group" style="font-size: 2rem; color:#1f543b;"></i>
+          <h3 style="margin: 1rem 0 0.5rem;">Scope & Sequence</h3>
+          <p>Year K-6 sequential map, aligned with Common Core & state standards. Downloadable PDF.</p>
+          <a href="#" style="color:#1f543b; font-weight: 600; display: inline-block; margin-top: 1rem;">Get preview <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="glass-card" style="grid-column: span 4; padding: 1.8rem;">
+          <i class="fas fa-video" style="font-size: 2rem; color:#1f543b;"></i>
+          <h3 style="margin: 1rem 0 0.5rem;">Sample lesson (Year 3)</h3>
+          <p>Watch a real teacher walkthrough — explicit instruction, guided practice, independent work.</p>
+          <a href="#" style="color:#1f543b; font-weight: 600; display: inline-block; margin-top: 1rem;">Watch video <i class="fas fa-play-circle"></i></a>
+        </div>
+        <div class="glass-card" style="grid-column: span 4; padding: 1.8rem;">
+          <i class="fas fa-chalkboard" style="font-size: 2rem; color:#1f543b;"></i>
+          <h3 style="margin: 1rem 0 0.5rem;">Differentiation tools</h3>
+          <p>Support intervention & extension with ready-made tiered tasks and digital slides.</p>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; background: #eef6f2; border-radius: 2rem; padding: 2rem; text-align: center;">
+        <i class="fas fa-school" style="font-size: 2rem;"></i>
+        <p style="font-weight: 600; margin-top: 0.5rem;">"MathMasters transformed our maths culture — teachers feel confident, students love the flow."</p>
+        <p>— Dr. Helen Foster, Principal, Northfield Academy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (modern 3 steps) -->
+  <section style="background: #f6fcf9;">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="badge">📖 Explicit teaching model</span>
+        <h2>How MathMasters works in your school</h2>
+      </div>
+      <div class="bento-grid" style="margin-top: 2rem;">
+        <div class="bento-item" style="grid-column: span 4; text-align: center;">
+          <div style="background:#1f543b10; width: 70px; height: 70px; border-radius: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><span style="font-weight: 800; font-size: 2rem;">1</span></div>
+          <h3>Launch a pilot</h3>
+          <p>Start with 3 teachers, any year level. Full training & resources included.</p>
+        </div>
+        <div class="bento-item" style="grid-column: span 4; text-align: center;">
+          <div style="background:#1f543b10; width: 70px; height: 70px; border-radius: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><span style="font-weight: 800; font-size: 2rem;">2</span></div>
+          <h3>Explicit daily lessons</h3>
+          <p>15-20 min whole-class instruction + guided practice. Minimal prep, maximum impact.</p>
+        </div>
+        <div class="bento-item" style="grid-column: span 4; text-align: center;">
+          <div style="background:#1f543b10; width: 70px; height: 70px; border-radius: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><span style="font-weight: 800; font-size: 2rem;">3</span></div>
+          <h3>Track & scale</h3>
+          <p>Real-time dashboards, formative assessments. Scale school-wide with dedicated PD.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="badge"><i class="fas fa-dollar-sign"></i> Simple, transparent</span>
+        <h2>Pricing built for schools</h2>
+        <p style="max-width: 600px; margin: 0 auto;">Flexible options from pilot to district license. No hidden fees.</p>
+      </div>
+      <div class="bento-grid" style="margin-top: 2.5rem;">
+        <div class="pricing-card" style="grid-column: span 4;">
+          <h3>Pilot Pack</h3>
+          <p style="font-size: 2rem; font-weight: 800;">$890 <span style="font-size: 1rem;">/year</span></p>
+          <ul style="margin: 1.5rem 0; list-style: none;">
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> Up to 3 teachers</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> 1 year level (K-6)</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> Full digital resources</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> 30-day guarantee</li>
+          </ul>
+          <a href="#" class="btn-primary" style="width: 100%; text-align: center;">Buy Now →</a>
+        </div>
+        <div class="pricing-card featured" style="grid-column: span 4;">
+          <div style="background:#1f543b; display: inline-block; padding: 0.2rem 1rem; border-radius: 2rem; font-size: 0.7rem; color: white;">Most popular</div>
+          <h3 style="margin-top: 0.8rem;">School License</h3>
+          <p style="font-size: 2rem; font-weight: 800;">$12 <span style="font-size: 1rem;">/student /year</span></p>
+          <ul style="margin: 1.5rem 0; list-style: none;">
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> Unlimited teachers</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> All year levels K-6</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> PD webinar + on-site support</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> Implementation toolkit</li>
+          </ul>
+          <a href="#" class="btn-primary" style="width: 100%; text-align: center; background:#0f3e2b;">Request quote →</a>
+        </div>
+        <div class="pricing-card" style="grid-column: span 4;">
+          <h3>District Partnership</h3>
+          <p style="font-size: 1.5rem; font-weight: 700;">Custom pricing</p>
+          <ul style="margin: 1.5rem 0; list-style: none;">
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> Multi-school discount</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> Dedicated success manager</li>
+            <li><i class="fas fa-check" style="color:#1f543b;"></i> Data integration & reports</li>
+          </ul>
+          <a href="#" class="btn-outline" style="width: 100%; text-align: center;">Contact partnerships</a>
+        </div>
+      </div>
+      <p style="text-align: center; margin-top: 2rem; font-size: 0.8rem;"><i class="fas fa-shield-alt"></i> All plans include 30-day no-risk guarantee and curriculum alignment docs.</p>
+    </div>
+  </section>
+
+  <!-- Case Study / Trust Building -->
+  <section id="about" style="background: #ffffff;">
+    <div class="container">
+      <div class="bento-grid">
+        <div class="bento-item" style="grid-column: span 6;">
+          <span class="badge"><i class="fas fa-chart-simple"></i> Case study</span>
+          <h2 style="margin-top: 0.5rem;">How Westgrove Primary raised scores by 19%</h2>
+          <p>After implementing MathMasters school-wide, Westgrove saw a 19% increase in Year 5 math proficiency and teacher satisfaction jumped 86%.</p>
+          <a href="#" style="color:#1f543b; font-weight: 600;">Read full story →</a>
+        </div>
+        <div class="bento-item" style="grid-column: span 6; background: #eaf5ef;">
+          <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.5;"></i>
+          <p style="font-style: italic; font-size: 1.1rem;">“As a curriculum leader, I need alignment, evidence, and ease. MathMasters delivers all three. Our teachers love the ready-to-go structure.”</p>
+          <p>— Mark Chen, Curriculum Leader, Bright Minds School</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources & FAQ + Guarantee section -->
+  <section>
+    <div class="container">
+      <div class="bento-grid">
+        <div class="glass-card" style="grid-column: span 6; padding: 2rem;">
+          <i class="fas fa-newspaper" style="font-size: 2rem;"></i>
+          <h3>Teaching strategies blog</h3>
+          <p>Practical guides: differentiation, math talks, reducing cognitive load in primary.</p>
+          <a href="#" style="font-weight: 500;">Explore resources →</a>
+        </div>
+        <div class="glass-card" style="grid-column: span 6; padding: 2rem;">
+          <i class="fas fa-question-circle" style="font-size: 2rem;"></i>
+          <h3>Frequently asked questions</h3>
+          <details><summary>Does it align with state standards?</summary><p>Yes, fully aligned with Common Core, TEKS, and all major Australian/UK standards.</p></details>
+          <details><summary>What training is provided?</summary><p>We offer onboarding webinar, teacher guides, and optional on-site PD.</p></details>
+          <details><summary>Can we pilot with one grade?</summary><p>Absolutely. Our Pilot Pack is designed for that exact need.</p></details>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; background: linear-gradient(115deg, #1f543b10, white); border-radius: 2rem; padding: 2rem; text-align: center;">
+        <i class="fas fa-handshake" style="font-size: 2rem; color:#1f543b;"></i>
+        <h3>No-risk pilot guarantee</h3>
+        <p>If after 30 days you're not seeing engagement, we'll refund your pilot pack — no questions asked.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + Book a Demo -->
+  <section id="contact" style="padding-bottom: 4rem;">
+    <div class="container" id="demo">
+      <div class="bento-grid">
+        <div class="bento-item" style="grid-column: span 5;">
+          <span class="badge">📞 Get in touch</span>
+          <h2>Let’s find the right fit for your school</h2>
+          <p>Our math specialists will walk you through the program and answer any questions.</p>
+          <ul style="margin-top: 1.5rem; list-style: none;">
+            <li><i class="fas fa-phone-alt"></i> +1 (888) 456-7890</li>
+            <li><i class="fas fa-envelope"></i> hello@mathmasters.com</li>
+            <li><i class="fas fa-clock"></i> Response within 24h</li>
+          </ul>
+        </div>
+        <div class="bento-item" style="grid-column: span 7; background: #fefef9;">
+          <h3>Book a 15-min discovery call</h3>
+          <form action="#" style="display: flex; flex-direction: column; gap: 1rem;">
+            <input type="text" placeholder="Full name" style="padding: 0.8rem; border-radius: 2rem; border: 1px solid #d0e2d8; background: white;">
+            <input type="email" placeholder="School email" style="padding: 0.8rem; border-radius: 2rem; border: 1px solid #d0e2d8;">
+            <select style="padding: 0.8rem; border-radius: 2rem; border: 1px solid #d0e2d8;">
+              <option>Role: Principal</option>
+              <option>Curriculum Leader</option>
+              <option>Teacher / Head of Math</option>
+            </select>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <input type="date" style="padding: 0.8rem; border-radius: 2rem; border: 1px solid #d0e2d8; flex:1;">
+              <button type="submit" class="btn-primary" style="margin-top: 0;">Schedule Demo <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </form>
+          <p style="font-size: 0.7rem; margin-top: 1rem;"><i class="fas fa-lock"></i> Your data is safe — no spam, only math insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+      <div>
+        <h3 style="color: white;">📐 MathMasters</h3>
+        <p>Structured mathematics for K-6.<br>Empowering teachers, inspiring students.</p>
+      </div>
+      <div>
+        <p><strong>Quick links</strong></p>
+        <a href="#" style="color:#cfeadb; display: block;">Program</a>
+        <a href="#" style="color:#cfeadb; display: block;">Pricing</a>
+        <a href="#" style="color:#cfeadb; display: block;">Case studies</a>
+        <a href="#" style="color:#cfeadb; display: block;">Resources</a>
+      </div>
+      <div>
+        <p><strong>Support</strong></p>
+        <a href="#" style="color:#cfeadb;">help@mathmasters.com</a>
+        <p>© 2025 MathMasters. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- micro-interaction smooth scroll -->
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === "#" || href === "") return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  // tiny hover micro-interaction for pricing cards
+  const cards = document.querySelectorAll('.pricing-card');
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.2s ease';
+      if(!card.classList.contains('featured')) card.style.transform = 'translateY(-6px)';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'translateY(0px)';
+    });
+  });
+</script>
+</body>
+</html>
